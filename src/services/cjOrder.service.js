@@ -150,11 +150,11 @@ async function createCjOrderForOrder(orderId) {
     throw new ValidationError(`No ISO country code mapping for "${order.shippingCountry}"`);
   }
 
-  const products = [];
+   const products = [];
   for (const item of order.items) {
-    const vid = item.variant?.cjVariantId || null;
-    const sku = item.sku || item.variant?.sku || item.product?.sku || null;
-    if (!vid && !sku) continue; // nothing CJ can identify this line item by - skip it, not the whole order
+    const vid = resolveVid(item); // no variant chosen at add-to-cart time -> fall back to a representative CJ variant, same rule quoteShipping() already uses
+    const sku = vid ? null : (item.sku || item.variant?.sku || null); // product.sku is a base/placeholder value, never a real CJ variant SKU - don't send it
+    if (!vid && !sku) continue;
     products.push({
       vid: vid || undefined,
       sku: vid ? undefined : sku,
