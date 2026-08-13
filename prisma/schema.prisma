@@ -60,8 +60,9 @@ model Product {
   // Destination country codes CJ actually returned a quote for.
   shippingCountries Json?
 
-  status   ProductStatus @default(draft)
-  featured Boolean       @default(false)
+  status     ProductStatus @default(draft)
+  featured   Boolean       @default(false)
+  newArrival Boolean       @default(false)
 
   // CJ's own product status (e.g. active/discontinued), distinct from the
   // `status` draft/published enum above - that one is admin-owned and sync

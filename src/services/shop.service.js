@@ -26,6 +26,7 @@ const PRODUCT_LIST_SELECT = {
   categoryId: true,
   categoryName: true,
   featured: true,
+  newArrival: true,
   avgRating: true,
   reviewCount: true,
   createdAt: true,
@@ -90,6 +91,7 @@ async function listPublishedProducts({
   maxPrice,
   availability,
   featured,
+  newArrival,
   sort,
 } = {}) {
   const safePage = Math.max(1, Number(page) || 1);
@@ -133,6 +135,10 @@ async function listPublishedProducts({
 
   if (featured !== undefined) {
     where.featured = featured === true || featured === 'true';
+  }
+
+  if (newArrival !== undefined) {
+    where.newArrival = newArrival === true || newArrival === 'true';
   }
 
   const orderBy = SORT_MAP[sort] || SORT_MAP.newest;

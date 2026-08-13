@@ -119,6 +119,7 @@ const ADMIN_UPDATABLE_FIELDS = [
   'comparePrice',
   'shippingCost',
   'featured',
+  'newArrival',
   'status',
   'image',
 ];
@@ -171,6 +172,7 @@ async function updateProduct(id, patch) {
   }
 
   if (data.featured !== undefined) data.featured = Boolean(data.featured);
+  if (data.newArrival !== undefined) data.newArrival = Boolean(data.newArrival);
 
   if (Object.keys(data).length === 0) {
     throw new ValidationError('No updatable fields provided');

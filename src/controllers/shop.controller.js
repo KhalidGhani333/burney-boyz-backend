@@ -6,7 +6,7 @@ const { sendSuccess } = require('../utils/apiResponse');
  */
 exports.listProducts = async (req, res, next) => {
   try {
-    const { page, limit, category, search, minPrice, maxPrice, availability, featured, sort } =
+    const { page, limit, category, search, minPrice, maxPrice, availability, featured, newArrival, sort } =
       req.query;
     const { products, pagination } = await shopService.listPublishedProducts({
       page,
@@ -17,6 +17,7 @@ exports.listProducts = async (req, res, next) => {
       maxPrice,
       availability,
       featured,
+      newArrival,
       sort,
     });
 
